@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер іспанських дієслів</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if session.get('username') %}
+    <div class="user-header card" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 30px;">
+        <span>Привіт, <strong>{{ session['username'] }}</strong>! 👋</span>
+        <div>
+            <a href="/stats" class="back-link" style="margin-right: 20px;">📊 Статистика</a>
+            <a href="/logout" style="color: var(--danger-color); text-decoration: none; font-weight: 600;">Вийти</a>
+        </div>
+    </div>
+    {% endif %}
+
+<div class="main-wrapper">
+    <div class="content-container">
+        <div class="categories-section card">
+            <h1 class="page-title">Що тренуємо сьогодні?</h1>
+            <div class="categories-grid">
+                <a href="/practice?type=1" class="btn btn-regulares">
+                    <span class="icon">✅</span>
+                    <span class="text">Правильні дієслова</span>
+                </a>
+                <a href="/practice?type=2" class="btn btn-deviations">
+                    <span class="icon">🔸</span>
+                    <span class="text">З відхиленням у корені</span>
+                </a>
+                <a href="/practice?type=3" class="btn btn-irregulares">
+                    <span class="icon">🚀</span>
+                    <span class="text">Неправильні дієслова</span>
+                </a>
+                <a href="/practice?type=all" class="btn btn-all">
+                    <span class="icon">🎲</span>
+                    <span class="text">Всі типи разом</span>
+                </a>
+                </a>
+            </div>
+        </div>
+
+        <div class="dictionary-section">
+            <h1 class="page-title">Дієслова у базі даних</h1>
+            
+            <div class="verbs-list">
+                {% for verb in verbs %}
+                <div class="verb-card">
+                    <div class="verb-info">
+                        <span class="verb-infinitive">{{ verb['infinitive'] }}</span>
+                        <span class="verb-translation">— {{ verb['translation_uk'] }}</span>
+                    </div>
+
+                    <div class="type-tooltip">
+                        <span class="type-number">{{ verb['level'] if verb['level'] else 0 }}</span>
+                        
+                        <div class="tooltip-content">
+                            <strong>Рівень вивчення: {{ verb['level'] if verb['level'] else 0 }}/5</strong>
+                            <hr>
+                            {% if verb['verb_type_id'] == 1 %}
+                                <p><strong>Тип 1 (Правильні):</strong> -ar, -er, -ir за стандартною схемою.</p>
+                            {% elif verb['verb_type_id'] == 2 %}
+                                <p><strong>Тип 2 (Відхилення):</strong> зміна голосної в корені (e→ie, o→ue тощо).</p>
+                            {% else %}
+                                <p><strong>Тип 3 (Неправильні):</strong> особливі форми (ser, ir, estar).</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                    <p class="empty-message">База даних поки що порожня.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

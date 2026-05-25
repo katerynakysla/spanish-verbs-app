@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результат — SpanishApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main-wrapper centered-content">
+    <div class="practice-container">
+
+        <div class="result-card {% if is_correct %}correct{% else %}incorrect{% endif %}">
+            
+            <div class="result-header">
+                {% if is_correct %}
+                    <span class="status-icon">🎉</span>
+                    <h2 class="status-title">Чудово!</h2>
+                {% else %}
+                    <span class="status-icon">😕</span>
+                    <h2 class="status-title">Ой... Помилка</h2>
+                {% endif %}
+            </div>
+
+            <div class="verb-details">
+                <span class="pronoun">{{ pronoun_name }}</span>
+                <h1 class="main-verb-form">{{ correct_answer }}</h1>
+                <p class="context-verb">({{ verb_name }})</p>
+            </div>
+
+            {% if not is_correct %}
+            <div class="user-mistake">
+                <p>Ваша відповідь: <span class="wrong-text">{{ user_answer }}</span></p>
+            </div>
+            {% endif %}
+
+            <hr class="divider">
+
+            <div class="progress-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Рівень знання:</span>
+                    <span class="stat-value level-value">{{ next_level }}/5</span>
+                </div>
+                <div class="stat-item score-stat">
+                    <span class="stat-label">🔥 Поточний стрік:</span>
+                    <span class="stat-value">{{ current_score }}</span>
+                </div>
+            </div>
+
+            <a href="/practice?type={{ session.get('test_verb_type') if session.get('test_verb_type') else '' }}" 
+               class="submit-btn next-btn">
+                Наступне слово →
+            </a>
+        </div>
+
+        <p class="hint">Можна натиснути <strong>Enter</strong> для продовження</p>
+    </div>
+</div>
+
+<script>
+    // UX-дрібничка: дозволяємо натиснути Enter, щоб перейти до наступного слова
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+            window.location.href = document.querySelector('.next-btn').href;
+        }
+    });
+</script>
+
+</body>
+</html>

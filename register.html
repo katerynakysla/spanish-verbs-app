@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Реєстрація — SpanishApp</title>
+</head>
+<body>
+    <div class="main-wrapper centered-content">
+        <div class="test-card" style="max-width: 400px;">
+            <h2 class="status-title" style="margin-bottom: 25px;">Створити акаунт</h2>
+            
+            <form action="{{ url_for('register') }}" method="POST">
+                <input type="text" name="username" class="answer-input" placeholder="Придумайте логін" required>
+                <input type="password" name="password" class="answer-input" placeholder="Придумайте пароль" required>
+                
+                <button type="submit" class="submit-btn">Зареєструватися</button>
+            </form>
+            
+            <p class="hint" style="margin-top: 20px;">
+                Вже є акаунт? <a href="{{ url_for('login') }}">Увійти</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

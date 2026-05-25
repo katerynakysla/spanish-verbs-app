@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Статистика — SpanishApp</title>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="content-container">
+        <a href="/" class="back-link">← На головну</a>
+        <h1 class="page-title">Мій прогрес, {{ session['username'] }}</h1>
+
+        <div class="categories-grid">
+            <div class="card stat-card">
+                <span class="stat-label">Всього слів</span>
+                <span class="stat-value">{{ total }}</span>
+            </div>
+            <div class="card stat-card">
+                <span class="stat-label">У процесі</span>
+                <span class="stat-value" style="color: var(--warning-color);">{{ started }}</span>
+            </div>
+            <div class="card stat-card">
+                <span class="stat-label">Вивчено (Level 5)</span>
+                <span class="stat-value" style="color: var(--success-color);">{{ learned }}</span>
+            </div>
+            <div class="card stat-card">
+                <span class="stat-label">Загальний прогрес</span>
+                <span class="stat-value">{{ percent }}%</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Рівень освоєння бази</h3>
+            <div class="top-progress-track" style="height: 20px; margin-top: 15px;">
+                <div class="top-progress-fill" style="width: {{ percent }}%;"></div>
+            </div>
+        </div>
+
+        <div class="dictionary-section">
+            <h3>Розподіл за рівнями повторення</h3>
+            <div class="verbs-list" style="margin-top: 20px;">
+                {% for row in dist %}
+                <div class="verb-card">
+                    <span>Рівень {{ row['level'] }}</span>
+                    <span class="type-number" style="width: auto; min-width: 60px; padding: 4px 15px; border-radius: 20px; text-align: center;">
+                        {{ row['count'] }} сл.
+                    </span>
+                </div>
+                {% else %}
+                <p>Ви ще не розпочали тренування.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

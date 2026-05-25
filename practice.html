@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренування — SpanishApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main-wrapper centered-content">
+    <div class="practice-container">
+        
+        <div class="practice-header">
+            <a href="/" class="back-link">← Назад</a>
+            <div class="top-progress-track">
+                <div class="top-progress-fill" style="width: {{ (verb['level'] * 20) if verb['level'] else 0 }}%;"></div>
+            </div>
+            <span class="level-text">Рівень: {{ verb['level'] }}/5</span>
+        </div>
+
+        <div class="test-card">
+            <div class="verb-display">
+                <span class="pronoun">{{ pronoun }}</span>
+                <h2 class="main-verb">{{ verb['infinitive'] }}</h2>
+                <p class="translation">{{ verb['translation_uk'] }}</p>
+            </div>
+
+            <form action="/practice" method="POST" class="answer-form">
+                <input type="text" 
+                       name="answer" 
+                       class="answer-input" 
+                       id="answerInput"
+                       placeholder="Введіть форму дієслова..." 
+                       autocomplete="off" 
+                       autofocus>
+                
+                <div class="special-chars">
+                    <button type="button" class="char-btn">á</button>
+                    <button type="button" class="char-btn">é</button>
+                    <button type="button" class="char-btn">í</button>
+                    <button type="button" class="char-btn">ó</button>
+                    <button type="button" class="char-btn">ú</button>
+                    <button type="button" class="char-btn">ñ</button>
+                </div>
+
+                <button type="submit" class="submit-btn">Перевірити</button>
+            </form>
+        </div>
+
+        <p class="hint">Натисніть <strong>Enter</strong>, щоб швидко перевірити відповідь</p>
+    </div>
+</div>
+
+<script>
+    // JAVASCRIPT ДЛЯ ВСТАВКИ ЛІТЕР
+    document.addEventListener('DOMContentLoaded', () => {
+        const inputField = document.getElementById('answerInput');
+        const charButtons = document.querySelectorAll('.char-btn');
+
+        charButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const char = button.innerText; // Отримуємо літеру з кнопки
+                
+                // Вставляємо літеру в поточну позицію курсору
+                const startPos = inputField.selectionStart;
+                const endPos = inputField.selectionEnd;
+                const textBefore = inputField.value.substring(0, startPos);
+                const textAfter = inputField.value.substring(endPos, inputField.value.length);
+                
+                inputField.value = textBefore + char + textAfter;
+                
+                // Повертаємо фокус на поле вводу та ставимо курсор після вставленої літери
+                inputField.focus();
+                inputField.selectionStart = startPos + 1;
+                inputField.selectionEnd = startPos + 1;
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

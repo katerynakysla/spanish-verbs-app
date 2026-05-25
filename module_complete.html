@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Модуль завершено! — SpanishApp</title>
+</head>
+<body>
+<div class="main-wrapper centered-content">
+    <div class="test-card" style="max-width: 500px; text-align: center;">
+        
+        <div style="font-size: 60px; margin-bottom: 20px;">🏆</div>
+        <h2 class="status-title" style="margin-bottom: 10px;">Чудова робота!</h2>
+        
+        <p style="margin-bottom: 30px; font-size: 16px; color: #555;">
+            {% if v_type == 'all' %}
+                Ви повторили всі доступні дієслова з усієї бази на сьогодні! Ви справжній поліглот.
+            {% else %}
+                Ви пройшли всі доступні для повторення слова у цьому модулі на сьогодні.
+            {% endif %}
+            <br>Алгоритм запам'ятав ваш прогрес.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            {% if v_type == '1' %}
+                <a href="/practice?type=2" class="submit-btn" style="text-decoration: none;">Перейти до відхилень (Тип 2) →</a>
+            {% elif v_type == '2' %}
+                <a href="/practice?type=3" class="submit-btn" style="text-decoration: none;">Перейти до неправильних (Тип 3) →</a>
+            {% elif v_type == '3' %}
+                <a href="/practice" class="submit-btn" style="text-decoration: none;">Тренувати всі типи разом 🎲</a>
+            {% endif %}
+            
+            <a href="/" class="submit-btn" style="background-color: var(--secondary-color, #95a5a6); text-decoration: none;">Повернутися в меню</a>
+        </div>
+        
+    </div>
+</div>
+</body>
+</html>
